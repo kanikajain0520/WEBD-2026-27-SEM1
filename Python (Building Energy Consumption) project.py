@@ -258,6 +258,8 @@ for b in buildings:
 # ==========================================
 # Cell 18: Energy-saving recommendations
 # ==========================================
+print("\n" + "-" * 40)
+print("Energy-Saving Recommendations:")
 print("1. Do an energy audit of", ranking[0], "because it uses the most energy.")
 print("2. Shift heavy usage from peak hours to off-peak hours.")
 print("3. Replace old lights with LEDs and add occupancy sensors.")
