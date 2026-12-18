@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEasy - Product Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      padding: 15px;
+    }
+
+    /* Outer Page Container */
+    .page-container {
+      border: 1px solid #333;
+      background-color: #f4f4f4;
+      padding: 10px;
+    }
+
+    /* Header */
+    .header {
+      background-color: #222;
+      color: #ffffff;
+      text-align: center;
+      padding: 14px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    /* Product Card */
+    .product-card {
+      width: 320px;
+      background-color: #ffffff;
+      border: 1px solid #dddddd;
+      border-radius: 6px;
+      margin: 25px auto;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Product Image Box */
+    .product-image {
+      width: 100%;
+      height: 180px;
+      background-color: #eeeeee;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Product Details */
+    .product-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 12px;
+      color: #666666;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    /* Price */
+    .price-box {
+      margin-bottom: 14px;
+    }
+
+    .current-price {
+      font-size: 15px;
+      font-weight: bold;
+      color: #1b7a2b;
+      margin-right: 8px;
+    }
+
+    .old-price {
+      font-size: 13px;
+      color: #888888;
+      text-decoration: line-through;
+    }
+
+    /* Add to Cart Button */
+    .add-btn {
+      width: 100%;
+      height: 36px;
+      background-color: #0b5ed7;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background-color: #094db3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+    <div class="header">ShopEasy</div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="images.jpg" alt="Classic Cotton T-Shirt">
+      </div>
+
+      <div class="product-title">Classic Cotton T-Shirt</div>
+      <div class="product-desc">
+        Soft, breathable cotton. Regular fit. Available in multiple colors.
+      </div>
+
+      <div class="price-box">
+        <span class="current-price">&#8377;799</span>
+        <span class="old-price">&#8377;1,199</span>
+      </div>
+
+      <button class="add-btn">Add to Cart</button>
+    </div>
+  </div>
+
+</body>
+</html>

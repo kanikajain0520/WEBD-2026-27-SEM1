@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ABES ID Cards (Landscape & Portrait)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef1f5;
+      padding: 20px;
+    }
+
+    /* ========== 1. LANDSCAPE ID CARD (UPAR WALA) ========== */
+    .l-card {
+      width: 650px;
+      margin: 20px auto 40px;
+      background-color: white;
+      border: 1px solid #cccccc;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .l-head {
+      background-color: #451212;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .l-logo {
+      width: 52px;
+      height: 64px;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+
+    .l-logo img {
+      object-fit: contain;
+    }
+
+    .l-head h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .l-head p {
+      margin: 4px 0 0 0;
+      font-size: 12px;
+    }
+
+    .l-info {
+      text-align: center;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-bottom: 1px solid #dddddd;
+    }
+
+    .l-main {
+      display: flex;
+      padding: 15px 20px;
+    }
+
+    .l-details {
+      width: 65%;
+    }
+
+    .l-row {
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .l-row span {
+      color: #1453bd;
+      font-family: cursive;
+      font-size: 18px;
+      border-bottom: 2px dotted black;
+      padding: 0 8px;
+    }
+
+    .l-session span {
+      border-bottom: 1px solid black;
+    }
+
+    .l-photo {
+      width: 35%;
+      text-align: center;
+    }
+
+    .l-pic {
+      width: 170px;
+      height: 220px;
+      border: 2px solid black;
+      background-color: #f3f5f8;
+      margin: auto;
+      line-height: 220px;
+      overflow: hidden;
+    }
+
+    .l-foot {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 25px 15px 20px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .l-foot small {
+      display: block;
+      font-size: 10px;
+      margin-top: 3px;
+    }
+
+    /* ========== 2. PORTRAIT ID CARD (NEECHE WALA) ========== */
+    .p-card {
+      width: 300px;
+      margin: 20px auto;
+      background-color: white;
+      border: 2px solid #222222;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .p-head {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .p-shield {
+      width: 48px;
+      height: 60px;
+      margin: 0 auto;
+    }
+
+    .p-shield img {
+      object-fit: contain;
+    }
+
+    .p-estd {
+      font-size: 9px;
+      font-weight: bold;
+      margin-top: 3px;
+    }
+
+    .p-title h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #7a1c1c;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .p-title p {
+      margin: 2px 0;
+      font-size: 12px;
+      color: #7a1c1c;
+      font-weight: bold;
+    }
+
+    .p-photo {
+      width: 125px;
+      height: 150px;
+      border: 1.5px solid black;
+      background-color: #8b0000;
+      color: white;
+      margin: 12px auto 8px;
+      line-height: 150px;
+      overflow: hidden;
+    }
+
+    .p-name {
+      font-size: 17px;
+      font-weight: bold;
+      margin: 4px 0 2px;
+    }
+
+    .p-course {
+      font-size: 14px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .p-card hr {
+      border: 1px solid black;
+      margin: 8px 0 10px;
+    }
+
+    .p-card table {
+      width: 100%;
+      text-align: left;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .p-card td {
+      padding: 2px 0;
+    }
+
+    .p-barcode {
+      height: 28px;
+      width: 82%;
+      margin: 14px auto 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        black 0 2px, white 2px 4px,
+        black 4px 7px, white 7px 9px,
+        black 9px 10px, white 10px 13px
+      );
+    }
+
+    .p-sign {
+      text-align: right;
+      font-size: 11px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LANDSCAPE ID CARD -->
+  <div class="l-card">
+    <div class="l-head">
+      <div class="l-logo">
+        <img src="abes logo.jpg" alt="ABES Logo" />
+      </div>
+      <div>
+        <h1>ABES Engineering College</h1>
+        <p>(Autonomous College) &nbsp;&nbsp;&nbsp;&nbsp; (Code - 032)</p>
+      </div>
+    </div>
+
+    <div class="l-info">
+      19th KM Stone, NH-09, Ghaziabad -201009, UP, India<br />
+      Ph.: 0120-7135112, 9999889341, Fax : 0120-7135115, Email : info@abes.ac.in
+    </div>
+
+    <div class="l-main">
+      <div class="l-details">
+        <div class="l-row l-session">Session <span>2026-27</span></div>
+        <div class="l-row">Admission Number <span>2026B03110199</span></div>
+        <div class="l-row">Name <span>Kanika Jain</span></div>
+        <div class="l-row">Father's Name <span>Vinay Kumar Jain</span></div>
+        <div class="l-row">Course <span>B.Tech. ECE</span></div>
+        <div class="l-row">Day Scholar/Hosteller <span>Hosteller</span></div>
+        <div class="l-row">Issuing Date* <span>17/08/26</span></div>
+      </div>
+
+      <div class="l-photo">
+        <div class="l-pic">
+          <img src="kanika.jpeg" alt="Kanika Jain" />
+        </div>
+      </div>
+    </div>
+
+    <div class="l-foot">
+      <div>
+        Sign. of Verifying Authority
+        <small>*Valid for max. 3 months from date of issuing</small>
+      </div>
+      <div>Authorised Signatory</div>
+    </div>
+  </div>
+
+  <!-- 2. PORTRAIT ID CARD -->
+  <div class="p-card">
+    <div class="p-head">
+      <div>
+        <div class="p-shield">
+          <img src="abes logo.jpg" alt="ABES Logo" />
+        </div>
+        <div class="p-estd">Estd. 2000</div>
+      </div>
+      <div class="p-title">
+        <h1>ABES</h1>
+        <p>Engineering College</p>
+        <p>College Code 032</p>
+      </div>
+    </div>
+
+    <div class="p-photo">
+      <img src="kanika.jpeg" alt="Kanika Jain" />
+    </div>
+
+    <div class="p-name">KANIKA JAIN</div>
+    <div class="p-course">B.TECH (ECE)</div>
+
+    <hr />
+
+    <table>
+      <tr><td>ADMISSION NO.</td><td>: 2026B03110199</td></tr>
+      <tr><td>DOB</td><td>: 14-01-2009</td></tr>
+      <tr><td>BLOOD GROUP</td><td>: B+</td></tr>
+      <tr><td>HOSTEL</td><td>: Yes</td></tr>
+      <tr><td>VALID TILL</td><td>: 31.07.2030</td></tr>
+    </table>
+
+    <div class="p-sign">
+      <i>Sign</i><br />
+      Registrar
+    </div>
+  </div>
+
+</body>
+</html>
