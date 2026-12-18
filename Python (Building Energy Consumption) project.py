@@ -150,7 +150,7 @@ else:
 # ==========================================
 # Cell 12: Consumption per occupant
 # ==========================================
-df_cleaned["kWh_per_Occupant"] = df_cleaned["Units_kWh"] / df_cleaned["Occupants"]
+df_cleaned["kWh_per_Occupant"] = df_cleaned["Units_kWh"] / df_cleaned["Occupants"].replace(0, np.nan)
 
 print("Average kWh per occupant:", round(df_cleaned["kWh_per_Occupant"].mean(), 2))
 print()
@@ -193,13 +193,13 @@ print(outliers[["Date", "Building", "Units_kWh"]])
 # ==========================================
 # Cell 15: Temperature vs consumption
 # ==========================================
-# Sample data (apna real data yahan daal dena)
+# Sample data (replace with real temperature readings when available)
 temps = [10, 12, 18, 22, 25, 28, 32, 14, 20, 30]
-units = [5.2, 5.8, 4.1, 3.9, 4.5, 6.3, 7.1, 5.5, 4.0, 6.8]
+sample_units = [5.2, 5.8, 4.1, 3.9, 4.5, 6.3, 7.1, 5.5, 4.0, 6.8]
 
 groups = {"Cold": [], "Moderate": [], "Hot": []}
 
-for temp, units_used in zip(temps, units):
+for temp, units_used in zip(temps, sample_units):
     if temp < 15:
         groups["Cold"].append(units_used)
     elif temp <= 25:
