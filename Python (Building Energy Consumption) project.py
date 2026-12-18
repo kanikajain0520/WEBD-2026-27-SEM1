@@ -1,10 +1,16 @@
+"""Building Energy Consumption Analysis.
+
+Loads building_energy_consumption.csv, cleans missing values, computes
+consumption metrics and outliers, and exports building_energy_consumption_cleaned.csv.
+"""
+
 # ==========================================
 # Cell 1: Import libraries
 # ==========================================
 import pandas as pd
 import numpy as np
 
-# Terminal mein poora table dikhane ke liye
+# Show the full table in the terminal
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 200)
 
