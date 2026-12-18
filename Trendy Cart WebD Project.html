@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Trendy Cart</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f8f1eb;
+            color: #4b3832;
+        }
+
+        header {
+            background-color: #e8d5c4;
+            padding: 18px 25px;
+            border-bottom: 2px solid #b99b88;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #5b3e34;
+        }
+
+        header input {
+            padding: 8px 12px;
+            width: 220px;
+            border: 1px solid #b99b88;
+            border-radius: 5px;
+        }
+
+        nav {
+            background-color: #5b3e34;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f2d7c9;
+        }
+
+        .banner {
+            background-color: #ead4c5;
+            text-align: center;
+            padding: 45px 20px;
+            border-bottom: 2px solid #c8ab96;
+        }
+
+        .banner h2 {
+            font-size: 32px;
+            margin: 0 0 15px 0;
+            color: #5b3e34;
+        }
+
+        section {
+            max-width: 1050px;
+            margin: auto;
+            padding: 28px 18px;
+        }
+
+        h2.title {
+            color: #5b3e34;
+            border-bottom: 2px solid #c8ab96;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .card {
+            background-color: #fffdfb;
+            border: 1.5px solid #c8ab96;
+            border-radius: 10px;
+            width: 225px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #ead8cb;
+        }
+
+        /* Soft beige/nude filter for sports shoes */
+        .shoe-colour {
+            filter: hue-rotate(320deg) saturate(0.5) brightness(1.1);
+        }
+
+        .price {
+            color: #8b5545;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .btn {
+            background-color: #5b3e34;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background-color: #8c6252;
+        }
+
+        .btn-small {
+            padding: 4px 9px;
+            margin: 0 3px;
+            font-size: 13px;
+        }
+
+        .btn-outline {
+            background-color: #fffdfb;
+            color: #5b3e34;
+            border: 1.5px solid #5b3e34;
+        }
+
+        .box {
+            background-color: #fffdfb;
+            border: 1.5px solid #c8ab96;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ead8cb;
+            padding: 8px 0;
+        }
+
+        .reviews {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .review-card {
+            background-color: #f0dfd3;
+            border: 1.5px solid #c8ab96;
+            border-radius: 10px;
+            padding: 15px;
+            width: 300px;
+        }
+
+        .offer-big {
+            max-width: 1050px;
+            margin: 15px auto;
+            background-color: #e8d5c4;
+            border: 3px solid #5b3e34;
+            border-radius: 12px;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .offer-big h2 {
+            font-size: 38px;
+            margin: 0 0 10px 0;
+            color: #5b3e34;
+        }
+
+        .offer-big p {
+            font-size: 20px;
+            margin: 0 0 18px 0;
+        }
+
+        .two-col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .two-col .box {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .note {
+            background-color: #f2e5da;
+            border-left: 4px solid #5b3e34;
+            padding: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 95%;
+            padding: 9px;
+            margin: 6px 0 10px 0;
+            border: 1.5px solid #c8ab96;
+            border-radius: 5px;
+            background-color: #fffdfb;
+        }
+
+        footer {
+            background-color: #5b3e34;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Trendy Cart</h1>
+        <input type="text" id="searchBox" placeholder="Search products..." onkeyup="searchProducts()">
+    </header>
+
+    <nav>
+        <a href="#products">Shop</a>
+        <a href="#cart">Cart (<span id="navCount">0</span>) - &#8377;<span id="navTotal">0</span></a>
+        <a href="#reviews">Reviews</a>
+        <a href="#about">About</a>
+        <a href="#contact">Register &amp; Contact</a>
+    </nav>
+
+    <div class="banner">
+        <h2><b>Shop Smart</b>, <i>Shop Easy</i></h2>
+        <a href="#products" class="btn">Shop Now</a>
+    </div>
+
+    <section id="products">
+        <h2 class="title">Our Products</h2>
+        <div class="products" id="productList">
+
+            <div class="card" data-name="sports shoes beige">
+                <img class="shoe-colour" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Sports Shoes">
+                <h3>Sports Shoes (Beige)</h3>
+                <p class="price">&#8377;1499</p>
+                <button class="btn" onclick="addToCart('Sports Shoes (Beige)', 1499)">Add to Cart</button>
+            </div>
+
+            <div class="card" data-name="handbag bag">
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400" alt="Handbag">
+                <h3>Handbag</h3>
+                <p class="price">&#8377;999</p>
+                <button class="btn" onclick="addToCart('Handbag', 999)">Add to Cart</button>
+            </div>
+
+            <div class="card" data-name="headphones">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Headphones">
+                <h3>Headphones</h3>
+                <p class="price">&#8377;1299</p>
+                <button class="btn" onclick="addToCart('Headphones', 1299)">Add to Cart</button>
+            </div>
+
+            <div class="card" data-name="wrist watch">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Watch">
+                <h3>Wrist Watch</h3>
+                <p class="price">&#8377;799</p>
+                <button class="btn" onclick="addToCart('Wrist Watch', 799)">Add to Cart</button>
+            </div>
+
+            <div class="card" data-name="perfume">
+                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=400" alt="Perfume">
+                <h3>Perfume</h3>
+                <p class="price">&#8377;599</p>
+                <button class="btn" onclick="addToCart('Perfume', 599)">Add to Cart</button>
+            </div>
+
+            <div class="card" data-name="sandals">
+                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400" alt="Sandals">
+                <h3>Sandals</h3>
+                <p class="price">&#8377;699</p>
+                <button class="btn" onclick="addToCart('Sandals', 699)">Add to Cart</button>
+            </div>
+
+            <div class="card" data-name="camera">
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400" alt="Camera">
+                <h3>Camera</h3>
+                <p class="price">&#8377;2499</p>
+                <button class="btn" onclick="addToCart('Camera', 2499)">Add to Cart</button>
+            </div>
+
+            <div class="card" data-name="home decor chair">
+                <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=400" alt="Home Decor">
+                <h3>Home Decor</h3>
+                <p class="price">&#8377;1199</p>
+                <button class="btn" onclick="addToCart('Home Decor', 1199)">Add to Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="cart">
+        <h2 class="title">My Cart &amp; Payment</h2>
+        <div class="box">
+            <p><b>Total Items:</b> <span id="cartCount">0</span> &nbsp;|&nbsp; <b>Total Amount:</b> &#8377;<span id="cartTotal">0</span></p>
+            <div id="cartItems">
+                <p>Your cart is empty. Add items from above.</p>
+            </div>
+
+            <br>
+            <label for="paymentMethod"><b>Select Payment Method:</b></label><br>
+            <select id="paymentMethod">
+                <option value="UPI">UPI</option>
+                <option value="Debit / Credit Card">Debit / Credit Card</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+
+            <br>
+            <button class="btn" onclick="payNow()">Pay Now</button>
+            <button class="btn btn-outline" onclick="clearCart()">Clear Cart</button>
+            <p id="statusMsg"><b></b></p>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <h2 class="title">Customer Reviews</h2>
+        <div class="reviews">
+            <div class="review-card">
+                <h3>Ananya S.</h3>
+                <p>"The beige shoes and handbag are both very stylish and comfortable."</p>
+            </div>
+            <div class="review-card">
+                <h3>Rohan V.</h3>
+                <p>"The headphones have great sound quality and arrived on time."</p>
+            </div>
+            <div class="review-card">
+                <h3>Meera K.</h3>
+                <p>"The perfume fragrance and home decor item look just like the photos."</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="title">About &amp; Shopping Guide</h2>
+        <div class="box">
+            <ul>
+                <li>Our Categories:
+                    <ol>
+                        <li>Fashion &amp; Footwear</li>
+                        <li>Electronics &amp; Gadgets</li>
+                        <li>Beauty &amp; Home Decor</li>
+                    </ol>
+                </li>
+                <li><b>Free Delivery</b> is available on orders above &#8377;999.</li>
+                <li>7-day easy return and replacement policy.</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="offer-big">
+        <h2>BIG FESTIVE SALE &mdash; UP TO 30% OFF</h2>
+        <p>Extra discounts and combo deals are available on selected products!</p>
+        <a href="#products" class="btn">Explore Deals</a>
+    </div>
+
+    <section id="contact">
+        <h2 class="title">Register &amp; Contact</h2>
+        <div class="two-col">
+
+            <div class="box">
+                <h3>Member Registration</h3>
+                <div class="note">
+                    Registering gives you order tracking, student discounts, and early sale updates.
+                </div>
+                <form onsubmit="return registerUser(event)">
+                    <input type="text" placeholder="Enter your full name" required>
+                    <input type="email" placeholder="Enter your email" required>
+                    <select required>
+                        <option value="">Select Account Type</option>
+                        <option value="Student">Student Account</option>
+                        <option value="Regular">Regular Shopper</option>
+                    </select>
+                    <button type="submit" class="btn">Register Now</button>
+                    <p id="regMsg"></p>
+                </form>
+            </div>
+
+            <div class="box">
+                <h3>Contact Us</h3>
+                <div class="note">
+                    Support Timing: Mon&ndash;Sat (9 AM &ndash; 7 PM)<br>
+                    Email: trendycart@gmail.com
+                </div>
+                <form onsubmit="return sendMessage(event)">
+                    <input type="text" placeholder="Enter your name" required>
+                    <input type="email" placeholder="Enter your email" required>
+                    <textarea rows="3" placeholder="Write your message or Order ID..." required></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                    <p id="contactMsg"></p>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Trendy Cart. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        var cart = [];
+
+        function addToCart(name, price) {
+            var found = false;
+            for (var i = 0; i < cart.length; i++) {
+                if (cart[i].name === name) {
+                    cart[i].qty = cart[i].qty + 1;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                cart.push({ name: name, price: price, qty: 1 });
+            }
+            document.getElementById("statusMsg").innerHTML = "<b>" + name + " added to cart!</b>";
+            showCart();
+        }
+
+        function changeQty(index, amount) {
+            cart[index].qty = cart[index].qty + amount;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            showCart();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            showCart();
+        }
+
+        function showCart() {
+            var container = document.getElementById("cartItems");
+            var totalItems = 0;
+            var totalPrice = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = "<p>Your cart is empty. Add items from above.</p>";
+            } else {
+                var html = "";
+                for (var i = 0; i < cart.length; i++) {
+                    var item = cart[i];
+                    totalItems = totalItems + item.qty;
+                    totalPrice = totalPrice + (item.price * item.qty);
+
+                    html += "<div class='cart-item'>" +
+                        "<span><b>" + item.name + "</b> - &#8377;" + item.price + " x " + item.qty + "</span>" +
+                        "<span>" +
+                        "<button class='btn btn-small' onclick='changeQty(" + i + ", -1)'>-</button>" +
+                        "<button class='btn btn-small' onclick='changeQty(" + i + ", 1)'>+</button>" +
+                        "<button class='btn btn-small btn-outline' onclick='removeItem(" + i + ")'>Remove</button>" +
+                        "</span>" +
+                        "</div>";
+                }
+                container.innerHTML = html;
+            }
+
+            document.getElementById("cartCount").innerHTML = totalItems;
+            document.getElementById("navCount").innerHTML = totalItems;
+            document.getElementById("navTotal").innerHTML = totalPrice;
+            document.getElementById("cartTotal").innerHTML = totalPrice;
+        }
+
+        function payNow() {
+            var totalPrice = 0;
+            for (var i = 0; i < cart.length; i++) {
+                totalPrice = totalPrice + (cart[i].price * cart[i].qty);
+            }
+
+            if (totalPrice === 0) {
+                document.getElementById("statusMsg").innerHTML = "<b>Please add an item to your cart first!</b>";
+                return;
+            }
+
+            var method = document.getElementById("paymentMethod").value;
+            document.getElementById("statusMsg").innerHTML = "<b>Order confirmed via " + method + " for &#8377;" + totalPrice + "! Thank you for shopping.</b>";
+            cart = [];
+            showCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            document.getElementById("statusMsg").innerHTML = "<b>Cart cleared.</b>";
+            showCart();
+        }
+
+        function searchProducts() {
+            var query = document.getElementById("searchBox").value.toLowerCase();
+            var cards = document.getElementById("productList").getElementsByClassName("card");
+
+            for (var i = 0; i < cards.length; i++) {
+                var itemName = cards[i].getAttribute("data-name");
+                if (itemName.indexOf(query) !== -1) {
+                    cards[i].style.display = "block";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        function registerUser(e) {
+            e.preventDefault();
+            document.getElementById("regMsg").innerHTML = "<b>Registration successful! Welcome to Trendy Cart.</b>";
+            e.target.reset();
+            return false;
+        }
+
+        function sendMessage(e) {
+            e.preventDefault();
+            document.getElementById("contactMsg").innerHTML = "<b>Message sent! We will reply shortly.</b>";
+            e.target.reset();
+            return false;
+        }
+    </script>
+
+</body>
+</html>
