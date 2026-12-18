@@ -1,3 +1,6 @@
+// Student Marks & SGPA Tracker
+// Stores subject records in records.txt and calculates overall percentage & SGPA.
+
 #include <iostream>
 #include <vector>
 #include <string>
@@ -14,6 +17,7 @@ struct SubjectRecord {
     int maxMarks;
 };
 
+// Save all subject records to records.txt using '|' as delimiter.
 void saveRecords(const vector<SubjectRecord>& records) {
     ofstream out("records.txt");
     if (!out) {
@@ -29,6 +33,7 @@ void saveRecords(const vector<SubjectRecord>& records) {
     out.close();
 }
 
+// Load existing subject records from records.txt on startup.
 void loadRecords(vector<SubjectRecord>& records, int& nextId) {
     ifstream in("records.txt");
     if (!in) {
