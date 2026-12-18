@@ -3,6 +3,7 @@
 #include <string>
 #include <fstream>
 #include <iomanip>
+#include <limits>
 
 using namespace std;
 
@@ -71,10 +72,22 @@ void addRecord(vector<SubjectRecord>& records, int& nextId) {
     getline(cin, r.name);
 
     cout << "Enter marks obtained: ";
-    cin >> r.marks;
+    if (!(cin >> r.marks)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid marks input.\n";
+        nextId--;
+        return;
+    }
 
     cout << "Enter maximum marks: ";
-    cin >> r.maxMarks;
+    if (!(cin >> r.maxMarks)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid maximum marks input.\n";
+        nextId--;
+        return;
+    }
 
     if (r.maxMarks <= 0 || r.marks < 0 || r.marks > r.maxMarks) {
         cout << "Please enter valid marks (0 to max marks).\n";
@@ -120,7 +133,12 @@ void viewSummary(const vector<SubjectRecord>& records) {
 void deleteRecord(vector<SubjectRecord>& records) {
     int id;
     cout << "Enter subject ID to delete: ";
-    cin >> id;
+    if (!(cin >> id)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid subject ID.\n";
+        return;
+    }
 
     for (size_t i = 0; i < records.size(); i++) {
         if (records[i].id == id) {
@@ -147,7 +165,12 @@ int main() {
         cout << "3. Delete Subject Record\n";
         cout << "4. Exit\n";
         cout << "Enter choice: ";
-        cin >> choice;
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input. Please enter a number.\n";
+            continue;
+        }
 
         if (choice == 1) {
             addRecord(records, nextId);
