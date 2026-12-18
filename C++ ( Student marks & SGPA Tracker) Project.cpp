@@ -2,6 +2,7 @@
 #include <vector>
 #include <string>
 #include <fstream>
+#include <iomanip>
 
 using namespace std;
 
@@ -18,7 +19,7 @@ void saveRecords(const vector<SubjectRecord>& records) {
         cout << "Unable to save records.\n";
         return;
     }
-    for (int i = 0; i < records.size(); i++) {
+    for (size_t i = 0; i < records.size(); i++) {
         out << records[i].id << "|"
             << records[i].name << "|"
             << records[i].marks << "|"
@@ -40,11 +41,12 @@ void loadRecords(vector<SubjectRecord>& records, int& nextId) {
     while (getline(in, line)) {
         if (line.empty()) continue;
 
-        int p1 = line.find('|');
-        int p2 = line.find('|', p1 + 1);
-        int p3 = line.find('|', p2 + 1);
-
-        if (p1 == string::npos || p2 == string::npos || p3 == string::npos) continue;
+        size_t p1 = line.find('|');
+        if (p1 == string::npos) continue;
+        size_t p2 = line.find('|', p1 + 1);
+        if (p2 == string::npos) continue;
+        size_t p3 = line.find('|', p2 + 1);
+        if (p3 == string::npos) continue;
 
         SubjectRecord r;
         r.id = stoi(line.substr(0, p1));
@@ -94,8 +96,9 @@ void viewSummary(const vector<SubjectRecord>& records) {
     int totalObtained = 0;
     int totalMax = 0;
 
+    cout << fixed << setprecision(2);
     cout << "\n--- Subject Marks ---\n";
-    for (int i = 0; i < records.size(); i++) {
+    for (size_t i = 0; i < records.size(); i++) {
         double percent = (double)records[i].marks / records[i].maxMarks * 100.0;
         cout << records[i].id << ". " << records[i].name
              << " -> " << records[i].marks << "/" << records[i].maxMarks
@@ -119,7 +122,7 @@ void deleteRecord(vector<SubjectRecord>& records) {
     cout << "Enter subject ID to delete: ";
     cin >> id;
 
-    for (int i = 0; i < records.size(); i++) {
+    for (size_t i = 0; i < records.size(); i++) {
         if (records[i].id == id) {
             records.erase(records.begin() + i);
             saveRecords(records);
