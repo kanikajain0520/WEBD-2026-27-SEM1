@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trendy Cart</title>
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
             font-family: Arial, sans-serif;
@@ -233,7 +237,7 @@
 
     <header>
         <h1>Trendy Cart</h1>
-        <input type="text" id="searchBox" placeholder="Search products..." onkeyup="searchProducts()">
+        <input type="text" id="searchBox" placeholder="Search products..." aria-label="Search products" onkeyup="searchProducts()">
     </header>
 
     <nav>
@@ -275,7 +279,7 @@
             </div>
 
             <div class="card" data-name="wrist watch">
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Watch">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Wrist Watch">
                 <h3>Wrist Watch</h3>
                 <p class="price">&#8377;799</p>
                 <button type="button" class="btn" onclick="addToCart('Wrist Watch', 799)">Add to Cart</button>
