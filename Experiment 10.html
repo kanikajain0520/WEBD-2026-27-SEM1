@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-commerce Navbar - Mobile Menu</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background-color: #ffffff;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .student-info {
+      text-align: center;
+      margin-bottom: 18px;
+      color: #000000;
+    }
+
+    .student-info h3 {
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 1.9;
+    }
+
+    .frame {
+      border: 1px solid #222222;
+      background-color: #ffffff;
+      min-height: 360px;
+    }
+
+    /* Top Bar */
+    .navbar {
+      background-color: #242424;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      position: relative;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+    }
+
+    .hamburger {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .actions a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    /* Expanded Dropdown Menu (open by default to match screenshot) */
+    .nav-links {
+      list-style: none;
+      background-color: #363636;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 0;
+      gap: 16px;
+    }
+
+    .nav-links.open {
+      display: flex;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="student-info">
+    <h3>Kanika Jain</h3>
+    <h3>Admn. No: 2026B03110199</h3>
+  </div>
+
+  <div class="frame">
+    <nav class="navbar">
+      <div class="logo">ShopEase</div>
+
+      <button type="button" class="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">&#9776;</button>
+
+      <div class="actions">
+        <a href="#">Cart &#128722;</a>
+        <a href="#">Login</a>
+      </div>
+    </nav>
+
+    <ul class="nav-links open" id="navLinks">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Categories</a></li>
+      <li><a href="#">Deals</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("open");
+    }
+  </script>
+
+</body>
+</html>
