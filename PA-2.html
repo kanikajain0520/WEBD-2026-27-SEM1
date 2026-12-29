@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Responsive Grid</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .box {
+      max-width: 900px;
+      margin: 0 auto;
+      border: 1px solid #333333;
+      padding: 16px;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 0 0 16px;
+      font-size: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr; /* Mobile: 1 column */
+      gap: 14px;
+    }
+
+    .card {
+      background: rgb(0, 186, 254);
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    @media (min-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr); /* Tablet: 2 columns */
+      }
+    }
+
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr); /* Desktop: 3 columns */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Responsive Product Grid</h2>
+    <div class="grid">
+      <div class="card">Case 1</div>
+      <div class="card">Case 2</div>
+      <div class="card">Case 3</div>
+      <div class="card">Case 4</div>
+      <div class="card">Case 5</div>
+      <div class="card">Case 6</div>
+    </div>
+  </div>
+
+</body>
+</html>
